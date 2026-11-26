@@ -1,0 +1,36 @@
+{
+  "name": "@devpulse/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { "./app": { "types": "./src/app.ts" } },
+  "scripts": {
+    "dev": "node --env-file-if-exists=../.env --watch --import tsx src/index.ts",
+    "start": "node --env-file-if-exists=../.env dist/index.js",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/app.test.ts",
+    "test:alerts": "node --env-file=../.env --import tsx test/alert-pilot.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "account:create": "node --env-file-if-exists=../.env --import tsx scripts/provision.ts",
+    "account:admin": "node --env-file-if-exists=../.env --import tsx scripts/provision.ts --admin",
+    "demo:seed": "node --env-file-if-exists=../.env --import tsx scripts/provision.ts --demo",
+    "demo:alerts": "node --env-file-if-exists=../.env --import tsx scripts/seed-alerts.ts"
+  },
+  "dependencies": {
+    "@devpulse/domain": "0.1.0",
+    "@hono/node-server": "2.1.11",
+    "better-auth": "1.7.28",
+    "drizzle-orm": "0.45.4",
+    "hono": "4.13.22",
+    "pg": "8.23.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "@types/pg": "8.23.1",
+    "drizzle-kit": "0.31.11",
+    "tsx": "4.23.15"
+  }
+}

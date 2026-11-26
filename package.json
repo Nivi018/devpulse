@@ -1,0 +1,35 @@
+{
+  "name": "devpulse",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "^22.19.0 || ^24.0.0", "npm": ">=10" },
+  "workspaces": ["client", "server", "packages/domain"],
+  "scripts": {
+    "dev": "concurrently --kill-others --names api,web \"npm run dev -w @devpulse/server\" \"npm run dev -w @devpulse/client\"",
+    "start": "npm run start -w @devpulse/server",
+    "local": "node scripts/local.mjs",
+    "build": "npm run build -w @devpulse/server && npm run build -w @devpulse/client",
+    "typecheck": "npm run typecheck --workspaces",
+    "lint": "eslint .",
+    "test": "npm run test -w @devpulse/server",
+    "test:integration": "node --env-file=.env --env-file=.env.demo server/test/live.mjs",
+    "test:alerts": "npm run test:alerts -w @devpulse/server",
+    "db:generate": "npm run db:generate -w @devpulse/server",
+    "db:migrate": "npm run db:migrate -w @devpulse/server",
+    "db:backup": "node scripts/backup.mjs",
+    "account:create": "npm run account:create -w @devpulse/server",
+    "account:admin": "npm run account:admin -w @devpulse/server --",
+    "demo:seed": "npm run demo:seed -w @devpulse/server",
+    "demo:alerts": "npm run demo:alerts -w @devpulse/server"
+  },
+  "overrides": {
+    "@esbuild-kit/core-utils": { "esbuild": "0.25.12" }
+  },
+  "devDependencies": {
+    "concurrently": "10.0.7",
+    "eslint": "10.15.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0"
+  }
+}

@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: devpulse
+          POSTGRES_DB: devpulse
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U devpulse"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - name: Preparar entorno efímero
+        run: |
+          umask 077
+          node --input-type=module <<'JS'
+          import { randomBytes } from 'node:crypto';
+          import { writeFileSync } from 'node:fs';
+          const secret = () => randomBytes(32).toString('hex');
+          writeFileSync('.env', [
+            'DATABASE_URL=postgresql://devpulse@127.0.0.1:5432/devpulse',
+            'BETTER_AUTH_URL=http://localhost:3000',
+            'HOST=127.0.0.1',
+            'PORT=3000',
+            `BETTER_AUTH_SECRET=${secret()}`,
+            `INGEST_TOKEN=${secret()}`,
+            '',
+          ].join('\n'));
+          JS
+      - run: npm run db:migrate
+      - run: npm run demo:seed
+      - name: Integración con API y PostgreSQL
+        run: |
+          node --env-file=.env server/dist/index.js &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          curl --fail --silent --show-error --retry 15 --retry-delay 1 --retry-connrefused http://localhost:3000/api/ready
+          npm run test:integration
+          npm run test:alerts
