@@ -1,0 +1,79 @@
+1
+00:00:00,208 --> 00:00:05,250
+DevPulse ayuda a responder dos preguntas: qué servicio empeoró y qué ruta explica el cambio.
+
+2
+00:00:05,417 --> 00:00:07,958
+Empezamos con una cuenta de administrador.
+
+3
+00:00:08,708 --> 00:00:13,333
+El tablero reúne solicitudes, errores del servidor y latencia p95.
+
+4
+00:00:13,500 --> 00:00:17,708
+Es el tiempo bajo el que termina el 95 % de las solicitudes.
+
+5
+00:00:18,458 --> 00:00:21,875
+Selecciono siete días y los comparo con los siete anteriores.
+
+6
+00:00:22,042 --> 00:00:27,458
+Los rankings separan errores y latencia. En errores destaca la ruta de pago, checkout.
+
+7
+00:00:28,208 --> 00:00:33,458
+Al abrir la ruta, el tablero conserva el periodo y filtra por servicio, método y endpoint.
+
+8
+00:00:33,625 --> 00:00:36,708
+El CSV exporta el reporte con esos filtros.
+
+9
+00:00:37,458 --> 00:00:42,292
+En Administración creo una cuenta de solo lectura y genero un token para el servicio de prueba.
+
+10
+00:00:42,458 --> 00:00:47,750
+Ese token solo puede enviar eventos de su propio servicio. Lo ocultamos en la grabación.
+
+11
+00:00:49,458 --> 00:00:52,458
+La regla vigila el porcentaje de errores del servicio.
+
+12
+00:00:52,625 --> 00:00:58,125
+Para abrir una alerta debe superar el 5 % en cinco minutos, con al menos tres solicitudes.
+
+13
+00:00:58,875 --> 00:01:04,958
+Envío tres respuestas 503 a la API. DevPulse alcanza el mínimo y abre la alerta en la bandeja.
+
+14
+00:01:05,125 --> 00:01:08,375
+Reconocerla registra que ya la vimos; no la cierra.
+
+15
+00:01:09,125 --> 00:01:11,375
+Desde la alerta abro el diagnóstico.
+
+16
+00:01:11,542 --> 00:01:16,958
+El tablero muestra los datos del servicio en la ventana exacta de la evaluación, no los del momento actual.
+
+17
+00:01:17,708 --> 00:01:24,000
+En la siguiente ventana envío tres respuestas saludables. La tasa cae al 0 % y la alerta se recupera.
+
+18
+00:01:24,167 --> 00:01:27,083
+La apertura y la recuperación quedan en el historial.
+
+19
+00:01:27,833 --> 00:01:32,875
+Como lector puedo consultar y exportar reportes, pero no cambiar reglas ni credenciales.
+
+20
+00:01:33,042 --> 00:01:36,500
+Todo el recorrido funciona en local, sin depender de Slack.

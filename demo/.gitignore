@@ -1,0 +1,9 @@
+# Los MP4 finales se distribuyen como adjuntos de la Release.
+/*.mp4
+/*.mjs
+/*.ps1
+/fotogramas/
+/fotogramas-principal/*
+!/fotogramas-principal/at-21s.png
+/hyperframes/
+/hyperframes-principal/

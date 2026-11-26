@@ -4,6 +4,8 @@
 
 DevPulse es un tablero de observabilidad HTTP que responde dos preguntas: **¿qué servicio empeoró?** y **¿qué endpoint explica el cambio?** Recibe eventos, compara métricas con el periodo anterior y permite abrir el diagnóstico de una ruta o de una alerta. La demo se ejecuta en local y no necesita Slack ni una cuenta en la nube.
 
+**[Ver demo narrada (1:38)](https://github.com/Nivi018/devpulse/releases/download/v0.1.0/devpulse-demo-principal.mp4)** · [Video corto (0:42)](https://github.com/Nivi018/devpulse/releases/download/v0.1.0/devpulse-demo.mp4) · [Guion por capítulos y galería](demo/README.md)
+
 ![Tablero de DevPulse con métricas de solicitudes, errores y latencia p95 sobre tráfico ficticio](docs/tablero.png)
 
 **Vistas:** [Diagnóstico por endpoint](docs/diagnostico-endpoint.png) · [Comparación y rankings](docs/comparacion-periodos.png) · [Alertas](docs/alertas.png) · [Administración](docs/administracion.png)
